@@ -1,0 +1,12 @@
+#!/bin/sh
+# Savage Blocker prerm - disable the monthly cron job before removal.
+set -e
+
+case "${1:-}" in
+    remove|deconfigure)
+        if [ -f /etc/cron.monthly/savage-blocker ]; then
+            rm -f /etc/cron.monthly/savage-blocker
+            echo "Removed monthly auto-update cron job"
+        fi
+        ;;
+esac

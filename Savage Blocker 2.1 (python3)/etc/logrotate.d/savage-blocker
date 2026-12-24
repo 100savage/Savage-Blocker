@@ -1,0 +1,8 @@
+/var/log/savage-blocker.log {
+    monthly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    create 0600 root root
+}

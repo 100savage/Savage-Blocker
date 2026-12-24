@@ -1,0 +1,10 @@
+358b89aab500037c19425c3e3084233e  etc/logrotate.d/savage-blocker
+045c4ffe868bc8b8e5d88f796d164c43  usr/bin/blocker_gui.py
+055759e01e08053206454ef3ea2b01f3  usr/bin/blocker.sh
+845735e9873ffd4b9889d06add97085b  usr/share/applications/Savage Blocker.desktop
+cd0f453cac55b161e33ab81603d45f86  usr/share/blocker/blank
+d619dc369c3b3dc611b9e162a1149655  usr/share/blocker/header
+dc11e40bd241df2a1fe933280a43aee2  usr/share/doc/savage-blocker/CHANGELOG.md
+751a70dc224dcbf3265bf1590293461a  usr/share/doc/savage-blocker/copyright
+6c54329fd63de8cd69451c85ede4d9a7  usr/share/doc/savage-blocker/README.md
+1c16adabe47b597565dbcefaec2e9066  usr/share/icons/blocker.xpm

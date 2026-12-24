@@ -1,0 +1,18 @@
+Package: savage-blocker
+Version: 2.1
+Architecture: all
+Essential: no
+Priority: optional
+Section: web
+Depends: python3, python3-tk, pkexec | sudo
+Maintainer: Mike Savage
+Homepage: https://github.com/100savage/Savage-Blocker
+Description: Block ads, malware and unwanted websites via /etc/hosts
+ The Savage Blocker is a privacy and security tool for Debian-based Linux
+ systems. It blocks ads, malware, ransomware, tracking, pornography,
+ gambling, social media, and Bitcoin miners using curated blocklists from
+ StevenBlack, Blocklist Project, and others.
+ .
+ Version 2.1 uses a Python 3 Tkinter GUI with dark/light themes, custom
+ domain blocking, monthly auto-update, persistent window size and theme,
+ atomic /etc/hosts writes, and safe state storage in /var/lib.

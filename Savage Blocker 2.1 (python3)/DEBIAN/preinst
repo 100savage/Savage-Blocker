@@ -1,0 +1,41 @@
+#!/bin/sh
+# Savage Blocker preinst - preserve user data and clean up legacy files.
+# dpkg always runs maintainer scripts as root; never call sudo here.
+set -e
+
+STATE_DIR=/var/lib/savage-blocker
+
+case "${1:-}" in
+    install|upgrade)
+        # Versions <= 2.0 stored custom blocked domains in /usr/share/blocker.
+        # Migrate/merge them before that directory is replaced on upgrade.
+        if [ -f /usr/share/blocker/extra ] && [ -s /usr/share/blocker/extra ]; then
+            mkdir -p "$STATE_DIR"
+            if [ ! -s "$STATE_DIR/extra" ]; then
+                cp -p /usr/share/blocker/extra "$STATE_DIR/extra"
+                echo "Migrated custom block list to $STATE_DIR/extra"
+            elif ! cmp -s /usr/share/blocker/extra "$STATE_DIR/extra"; then
+                sort -u /usr/share/blocker/extra "$STATE_DIR/extra" > "$STATE_DIR/extra.new"
+                chmod 0644 "$STATE_DIR/extra.new"
+                mv -f "$STATE_DIR/extra.new" "$STATE_DIR/extra"
+                echo "Merged legacy custom block list into $STATE_DIR/extra"
+            fi
+        fi
+
+        # Remove legacy installation paths from older bash-based releases.
+        # Use -d for directories (-f never matches a directory).
+        if [ -d /usr/share/blocker ]; then
+            rm -rf /usr/share/blocker
+            echo "Removed old blocker data directory"
+        fi
+        if [ -f /usr/bin/blocker.sh ]; then
+            rm -f /usr/bin/blocker.sh
+        fi
+        if [ -e /usr/share/applications/blocker ]; then
+            rm -rf /usr/share/applications/blocker
+        fi
+        if [ -e /usr/share/icons/blocker ]; then
+            rm -rf /usr/share/icons/blocker
+        fi
+        ;;
+esac

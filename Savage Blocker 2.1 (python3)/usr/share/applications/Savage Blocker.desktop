@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Name=Savage Blocker
+GenericName=Savage Blocker
+Comment=Block ads, malware and unwanted websites
+Exec=/usr/bin/blocker.sh
+Icon=/usr/share/icons/blocker.xpm
+Terminal=false
+Type=Application
+Categories=Network;Security;Utility;
+Keywords=Blocker;Adblock;Privacy;Hosts;
+StartupWMClass=savage-blocker

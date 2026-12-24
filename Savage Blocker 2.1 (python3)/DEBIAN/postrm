@@ -1,0 +1,12 @@
+#!/bin/sh
+# Savage Blocker postrm - clean up persistent state on purge only.
+set -e
+
+case "${1:-}" in
+    purge)
+        rm -f /etc/cron.monthly/savage-blocker
+        rm -f /var/log/savage-blocker.log
+        rm -rf /var/lib/savage-blocker
+        echo "Removed Savage Blocker state and log files"
+        ;;
+esac
